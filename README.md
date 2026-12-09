@@ -1,4 +1,4 @@
-# Rotated Character Bounding Boxes, From Scratch in NumPy
+# Rotated Character Bounding Boxes from Scratch
  
 Oriented bounding box estimation for individual characters in grayscale images, implemented from scratch with NumPy. No OpenCV, scikit-image or other computer vision libraries are used for the core algorithm. They are used only to load images and to check results.
  
