@@ -1,0 +1,24 @@
+# Solution Notebook
+rotated_char_bbox.ipynb
+
+# Full Dataset
+data/images/
+
+# Method explanation
+METHOD.md
+
+# Jupyter Checkpoint
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+
+# Enviroment
+venv/
+.venv/
+
+# Editor / system
+.vscode/
+.DS_Store
+Thumbs.db

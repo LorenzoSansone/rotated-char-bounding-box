@@ -29,20 +29,11 @@ Output is a JSON file mapping each image to its list of boxes:
 
 ## Method
  
-[TODO: describe your pipeline in 4–6 steps, for example:]
- 
-1. **Binarization**: [TODO: thresholding approach, e.g. global / Otsu implemented in NumPy]
-2. **Character segmentation**: [TODO: e.g. connected-component labeling, handling of multi-part characters such as `i` or `j`]
-3. **Box estimation**: [TODO: e.g. PCA orientation, convex hull + rotating calipers]
-4. **Post-processing**: [TODO: e.g. filtering noise blobs, merging fragments]
+The method used to solve the challenge is explained in the METHOD.md file (private file)
 
 ## Assumptions
  
-[TODO: list the assumptions that make the method work, for example:]
- 
-- Dark text on a light, mostly uniform background
-- [TODO]
-- [TODO]
+Assumptions are listed in the METHOD.md file (private file)
 
 ## Performance
  
