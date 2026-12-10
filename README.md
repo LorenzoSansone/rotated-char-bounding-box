@@ -15,9 +15,10 @@ Each input image contains a line of dark characters on a light background. For e
 | `width`    | side length along the rotated x axis          | pixels  |
 | `height`   | side length along the rotated y axis          | pixels  |
 
- | Input | Output |
+An example input/output data is described in the following table:
+| Input | Output |
 |-------|--------|
-| ![Example input](docs/example_input.png) | ![Example output: rotated bounding boxes around each character](docs/example_output.PNG) |
+| <img src="docs/example_input.png" alt="Example input" width="200"> | <img src="docs/example_output.PNG" alt="Example output: rotated bounding boxes around each character" width="400"> |
 
 Output is a JSON file mapping each image to its list of boxes:
  
