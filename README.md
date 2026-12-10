@@ -18,7 +18,7 @@ Each input image contains a line of dark characters on a light background. For e
 An example input/output data is described in the following table:
 | Input | Output |
 |-------|--------|
-| <img src="docs/example_input.png" alt="Example input" width="200"> | <img src="docs/example_output.PNG" alt="Example output: rotated bounding boxes around each character" width="400"> |
+| <img src="docs/example_input.png" alt="Example input" width="200"> | <img src="docs/example_output.PNG" alt="Example output: rotated bounding boxes around each character" width="600"> |
 
 Output is a JSON file mapping each image to its list of boxes:
  
@@ -33,11 +33,11 @@ Output is a JSON file mapping each image to its list of boxes:
 
 ## Method
  
-The method used to solve the challenge is explained in the METHOD.md file (private file)
+The method behind the method is documented in `METHOD.md`, which is not publicly available. Access can be granted on request.
 
 ## Assumptions
  
-Assumptions are listed in the METHOD.md file (private file)
+The assumptions behind the method are documented in `METHOD.md`, which is not publicly available. Access can be granted on request.
 
 ## Performance
  
@@ -51,7 +51,7 @@ Assumptions are listed in the METHOD.md file (private file)
 
 ## Alternatives considered
  
-[TODO: other approaches you evaluated and why you chose this one]
+The alternatives considered behind the method are documented in `METHOD.md`, which is not publicly available. Access can be granted on request.
  
 ## Data
  
