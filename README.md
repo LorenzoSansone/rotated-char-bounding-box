@@ -2,7 +2,7 @@
  
 Oriented bounding box estimation for individual characters in grayscale images, implemented from scratch with NumPy. No OpenCV, scikit-image or other computer vision libraries are used for the core algorithm. They are used only to load images and to check results.
  
-<!-- TODO: add a result image here, e.g. ![example](docs/example.png) -->
+![Example output: rotated bounding boxes around each character](docs/example_1.PNG)
 
 ## Problem
  
