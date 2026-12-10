@@ -4,7 +4,6 @@ Oriented bounding box estimation for individual characters in grayscale images, 
 
 > [!IMPORTANT]
 > The method, its assumptions, the alternatives considered and the source code are confidential and are not included in this public repository.
-
 > Access can be granted on request. To ask for it, contact me and briefly explain why you need it (for example, to evaluate this work as part of a job interview)
 
 ## Problem
