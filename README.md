@@ -51,14 +51,8 @@ Assumptions are listed in the METHOD.md file (private file)
  
 ## Data
  
-The original dataset is not included in this repository. The images in `data/` are synthetic: [TODO: describe how they were generated].
+The original dataset is not included completely in this repository but some examples are shown in `data/examples/` dir.
  
-## Usage
- 
-```bash
-pip install -r requirements.txt
-python main.py --input data/ --output results.json   # TODO: adjust to your entry point
-``` 
  
 ## Repository structure
  
@@ -73,6 +67,5 @@ python main.py --input data/ --output results.json   # TODO: adjust to your entr
  
 ## License
  
-[TODO: e.g. MIT]
- 
+
  
