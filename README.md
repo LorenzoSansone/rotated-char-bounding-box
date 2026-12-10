@@ -1,7 +1,11 @@
 # Rotated Character Bounding Boxes from Scratch
  
 Oriented bounding box estimation for individual characters in grayscale images, implemented from scratch with NumPy. No OpenCV, scikit-image or other computer vision libraries are used for the core algorithm. They are used only to load images and to check results.
- 
+
+> [!IMPORTANT]
+> The method, its assumptions, the alternatives considered and the source code are confidential and are not included in this public repository.
+
+> Access can be granted on request. To ask for it, contact me and briefly explain why you need it (for example, to evaluate this work as part of a job interview)
 
 ## Problem
  
