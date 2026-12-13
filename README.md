@@ -43,10 +43,15 @@ The method behind the method is documented in `METHOD.md`, which is not publicly
 The assumptions behind the method are documented in `METHOD.md`, which is not publicly available. Access can be granted on request.
 
 ## Performance
- 
-- Runtime: [TODO: e.g. ~X ms per image, Y s for the full set, on CPU model]
-- Possible improvements: [TODO: e.g. vectorizing the labeling step, Numba]
- 
+
+- Runtime: ~193 ms per image, 19.3 s for the full set of 100 images, on an Intel Core i7-8565U @ 1.80 GHz (laptop CPU, single process). The time covers the whole pipeline, from binarization to the boxes in image coordinates; image loading and JSON writing are excluded.
+
+- Possible improvements:
+  - **Connected-component labeling**: the custom two-pass algorithm visits every pixel in a Python loop and is the most likely bottleneck. It could be replaced by run-length labeling (union-find on horizontal runs of ink pixels, so that the loop runs over runs instead of pixels).
+  - **Theil–Sen regression**: the slopes of all pairs of centroids are computed in a double Python loop. They can be computed in a single vectorized NumPy step, although the gain is small because an image has only a few components.
+  - **Parallelism**: the images are independent, so the full set can be processed in parallel, one image per process (e.g. with `multiprocessing`). The i7-8565U has 4 cores.
+  - **Output**: `save_records` reads and rewrites the whole JSON file for every image. Collecting all the records and writing the file once at the end avoids this repeated I/O.
+
 ## Results
  
 [TODO: where the method works well and where it fails, ideally with one or two images each]
@@ -65,14 +70,58 @@ The original dataset is not included completely in this repository but some exam
  
 ```
 .
-├── data/              # synthetic sample images
-├── src/               # TODO
-├── main.py            # TODO
+├── data/
+│   └── examples/          # sample input images (000.png … 003.png)
+├── docs/
+│   ├── example_input.png  # example input shown in this README
+│   └── example_output.PNG # example output with the rotated boxes drawn
+├── output/
+│   └── result.json        # boxes estimated for each image, in the format above
 ├── requirements.txt
+├── LICENSE
 └── README.md
 ```
- 
+
+Not included in this public repository (see `.gitignore`):
+
+- `rotated_char_bbox.ipynb`: the notebook with the full solution
+- `METHOD.md`: method, assumptions and alternatives considered
+- `data/images/`: the full dataset
+
+## Installation
+
+These steps are for anyone who has been given the full notebook (`rotated_char_bbox.ipynb`). It was developed with Python 3.12.
+
+1. Clone the repository and put the notebook in its root folder:
+
+   ```bash
+   git clone https://github.com/LorenzoSansone/rotated-char-bounding-box.git
+   cd rotated-char-bounding-box
+   ```
+
+2. Create and activate a virtual environment:
+
+   ```bash
+   python -m venv .venv
+   # Windows
+   .venv\Scripts\activate
+   # macOS / Linux
+   source .venv/bin/activate
+   ```
+
+3. Install the requirements:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Put the input images in `data/images/`. The notebook reads its images from there and writes the boxes to `output/result.json`. To try it on the sample images only, copy `data/examples/*.png` into `data/images/`.
+
+5. Open the notebook in Jupyter or VS Code, select the `.venv` kernel and run all cells.
+
 ## License
+
+Released under the [MIT License](LICENSE).
  
 
  
