@@ -53,9 +53,24 @@ The assumptions behind the method are documented in `METHOD.md`, which is not pu
   - **Output**: `save_records` reads and rewrites the whole JSON file for every image. Collecting all the records and writing the file once at the end avoids this repeated I/O.
 
 ## Results
- 
-[TODO: where the method works well and where it fails, ideally with one or two images each]
+The method works well on most images: the orientation of the text line is estimated once per image, so all the boxes share a consistent angle, and every character gets its own box when the characters are well separated and the binarization keeps their strokes intact.
 
+### Where it works well
+
+- **Dots of `i` and `j`**: they are detected as small components and merged into their character, so each `i` and `j` gets a single box.
+- **Broken strokes**: fragments split from a character by the binarization are merged back when they lie within the character's extent along the text line.
+
+![Correct boxes on a line with i and j](docs/results_good.png)
+
+### Where it struggles
+
+- **Characters too close to each other**: with some fonts adjacent characters touch, so they form a single connected component and get a single box. The pipeline has no step that splits touching characters.
+- **Thin strokes**: the binarization can break characters with very thin parts into several components. Only the fragments that lie within another component's extent along the line are merged; fragments side by side along the line stay separate, so some boxes cover only a piece of a character.
+- **Binarization trade-off**: since the background is exactly 255, treating every pixel below 255 as foreground keeps the thin strokes intact, but it thickens all the characters until neighbouring ones merge. An erosion can thin them again, and a dilation can reconnect broken strokes, but each operator fixes one failure while causing the other. The threshold, the erosion/dilation sizes and the connected-component step have to be balanced together, and no single setting suits every font.
+- **Noise**: small components that are not characters produce extra boxes. When they are many (more than about 29% of the components, the breakdown point of Theil–Sen), they can also bias the estimated angle. Filtering out the components below a minimum area before the line fit gives cleaner results.
+- **Box size**: each box is centered on the centroid of its character and is symmetric around it, so for unbalanced characters (`r`, `p`, `q`, and `j` once its dot is merged) it is larger than the tightest box, by about 20% of the area on average and up to 50% for `j`. Neighbouring boxes can overlap as a result.
+
+![Failure cases: touching characters and broken strokes](docs/results_failures.png)
 
 ## Alternatives considered
  
