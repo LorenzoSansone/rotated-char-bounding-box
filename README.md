@@ -2,6 +2,10 @@
  
 Oriented bounding box estimation for individual characters in grayscale images, implemented from scratch with NumPy. No OpenCV, scikit-image or other computer vision libraries are used for the core algorithm. They are used only to load images and to check results.
 
+![Input image (left) and the estimated rotated boxes (right)](docs/example_result.png)
+
+*Left: input image. Right: one rotated box per character, all aligned with the text line. The red crosses are the box centers, and the dots of `j` and `i` are merged into their characters.*
+
 > [!IMPORTANT]
 > The method, its assumptions, the alternatives considered and the source code are confidential and are not included in this public repository.
 > Access can be granted on request. To ask for it, contact me and briefly explain why you need it (for example, to evaluate this work as part of a job interview)
@@ -66,9 +70,8 @@ The method works well on most images: the orientation of the text line is estima
 
 - **Characters too close to each other**: with some fonts adjacent characters touch, so they form a single connected component and get a single box. The pipeline has no step that splits touching characters.
 - **Thin strokes**: the binarization can break characters with very thin parts into several components. Only the fragments that lie within another component's extent along the line are merged; fragments side by side along the line stay separate, so some boxes cover only a piece of a character.
-- **Binarization trade-off**: since the background is exactly 255, treating every pixel below 255 as foreground keeps the thin strokes intact, but it thickens all the characters until neighbouring ones merge. An erosion can thin them again, and a dilation can reconnect broken strokes, but each operator fixes one failure while causing the other. The threshold, the erosion/dilation sizes and the connected-component step have to be balanced together, and no single setting suits every font.
+- **Binarization trade-off**: since the background is exactly 255, treating every pixel below 255 as foreground keeps the thin strokes intact, but it thickens all the characters until neighbouring ones merge. An erosion can thin them again, and a dilation can reconnect broken strokes. The threshold, the erosion/dilation sizes and the connected-component step have to be balanced together, and no single setting suits every font.
 - **Noise**: small components that are not characters produce extra boxes. When they are many (more than about 29% of the components, the breakdown point of Theil–Sen), they can also bias the estimated angle. Filtering out the components below a minimum area before the line fit gives cleaner results.
-- **Box size**: each box is centered on the centroid of its character and is symmetric around it, so for unbalanced characters (`r`, `p`, `q`, and `j` once its dot is merged) it is larger than the tightest box, by about 20% of the area on average and up to 50% for `j`. Neighbouring boxes can overlap as a result.
 
 ![Failure cases: touching characters and broken strokes](docs/results_failures.png)
 
