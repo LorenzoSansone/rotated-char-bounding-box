@@ -65,6 +65,7 @@ The method works well on most images: the orientation of the text line is estima
 - **Broken strokes**: fragments split from a character by the binarization are merged back when they lie within the character's extent along the text line.
 
 ![Correct boxes on a line with i and j](docs/results_good.png)
+*Bold font with well-separated characters (`jvzwurbedti`). Left: estimated boxes. Middle: Otsu binarization (t = 133). Right: straightened text in the line frame, with the components colored and the fitted line (Theil–Sen angle 13.96°). The dots of `j` and `i` are merged into their characters, giving 11 boxes for 11 characters.*
 
 ### Where it struggles
 
@@ -74,6 +75,7 @@ The method works well on most images: the orientation of the text line is estima
 - **Noise**: small components that are not characters produce extra boxes. When they are many (more than about 29% of the components, the breakdown point of Theil–Sen), they can also bias the estimated angle. Filtering out the components below a minimum area before the line fit gives cleaner results.
 
 ![Failure cases: touching characters and broken strokes](docs/results_failures.png)
+*Serif font with thin strokes (`jfgwmoswoovkckjludax`, 20 characters). The binarization breaks the thin serifs, giving 34 components. 11 small ones are merged back (the dots of the two `j` and fragments of broken strokes), but 23 boxes remain for 20 characters: some fragments lie outside the extent of their character along the line and keep a box of their own.*
 
 ## Alternatives considered
  
