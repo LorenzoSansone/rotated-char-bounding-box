@@ -91,22 +91,29 @@ The original dataset is not included completely in this repository but some exam
 ```
 .
 ├── data/
-│   └── examples/          # sample input images (000.png … 003.png)
-├── docs/
-│   ├── example_input.png  # example input shown in this README
-│   └── example_output.PNG # example output with the rotated boxes drawn
+│   └── examples/             # sample input images (000.png … 003.png)
+├── docs/                     # figures used in this README
+│   ├── example_input.png     # example input (Problem)
+│   ├── example_output.PNG    # example output with the rotated boxes drawn (Problem)
+│   ├── example_result.png    # input vs. estimated boxes (top of the page)
+│   ├── results_good.png      # success case: boxes, binarization, line fit (Results)
+│   ├── results_good_1.png    # additional success case
+│   └── results_failures.png  # failure case: thin strokes and broken characters (Results)
 ├── output/
-│   └── result.json        # boxes estimated for each image, in the format above
-├── requirements.txt
-├── LICENSE
+│   └── result.json           # boxes estimated for each image, in the format above
+├── .gitignore                # excludes the private files listed below
+├── requirements.txt          # Python dependencies
+├── LICENSE                   # MIT License
 └── README.md
 ```
 
-Not included in this public repository (see `.gitignore`):
+Not included in this public repository (excluded by `.gitignore`, available on request):
 
-- `rotated_char_bbox.ipynb`: the notebook with the full solution
-- `METHOD.md`: method, assumptions and alternatives considered
-- `data/images/`: the full dataset
+| Path | Content |
+|------|---------|
+| `rotated_char_bbox.ipynb` | the notebook with the full solution |
+| `METHOD.md` | method, assumptions and alternatives considered |
+| `data/images/` | the full dataset (100 images) |
 
 ## Installation
 
